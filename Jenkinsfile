@@ -4,19 +4,19 @@ pipeline {
 	stages {
 		stage('Install') {
 			steps {
-				echo 'Running npm install'
+				sh 'npm install'
 			}
 		}
 
 		stage('Lint') {
 			steps {
-				echo 'Running npm lint'
+				sh 'npm run lint'
 			}
 		}
 
 		stage('Test') {
 			steps {
-				echo 'Running npm test'
+				sh 'npm test'
 			}
 		}
 
