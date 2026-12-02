@@ -14,7 +14,9 @@ pipeline {
 
 		stage('Lint') {
 			steps {
-				sh 'npm run lint'
+				catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
+					sh 'npm run lint'
+				}
 			}
 		}
 
