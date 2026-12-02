@@ -1,6 +1,10 @@
 pipeline {
 	agent any
 
+	tools {
+        nodejs 'nodejs-v26'
+    }
+
 	stages {
 		stage('Install') {
 			steps {
