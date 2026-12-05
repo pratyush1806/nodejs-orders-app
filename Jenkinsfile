@@ -2,13 +2,26 @@ pipeline {
 	agent any
 
 	tools {
-        nodejs 'nodejs-v26'
-    }
+		nodejs 'nodejs-v26'
+	}
+
+	environment {
+		DOCKER_REGISTRY = "docker.io"
+		DOCKER_REPO = "prat1980/nodejs-orders-app"
+		IMAGE_TAG = "${BUILD_NUMBER}"
+		IMAGE_NAME = "${DOCKER_REGISTRY}/${DOCKER_REPO}:${IMAGE_TAG}"
+	}
 
 	stages {
 		stage('Install') {
 			steps {
-				sh 'npm install'
+				sh '''
+					node --version
+					npm --version
+					git --version
+
+					npm install
+				'''
 			}
 		}
 
@@ -26,10 +39,26 @@ pipeline {
 			}
 		}
 
+		stage('NPM Security Audit') {
+			steps {
+				sh '''
+					npm audit --audit-level=high
+				'''
+			}
+		}
+
 		stage('Containerize') {
 			steps {
-				echo 'Containerize application'
+				sh '''
+					echo "Building Docker image..."
+				'''
 			}
+		}
+
+		stage('Docker Push') {
+			sh '''
+				echo "Docker push"
+			'''
 		}
 	}
 }
