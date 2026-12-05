@@ -6,6 +6,7 @@ pipeline {
 	}
 
 	environment {
+		APP_NAME = 'nodejs-orders-app'
 		DOCKER_REGISTRY = "docker.io"
 		DOCKER_REPO = "prat1980/nodejs-orders-app"
 		IMAGE_TAG = "${BUILD_NUMBER}"
@@ -50,7 +51,10 @@ pipeline {
 		stage('Containerize') {
 			steps {
 				sh '''
-					echo "Building Docker image..."
+					docker build \
+					--label "app=${APP_NAME}" \
+					-t ${IMAGE_NAME} \
+					-t ${DOCKER_REGISTRY}/${DOCKER_REPO}:latest .
 				'''
 			}
 		}
@@ -61,6 +65,14 @@ pipeline {
 					echo "Docker push"
 				'''
 			}
+		}
+	}
+
+	post {
+		cleanup {
+			sh '''
+				docker image rm ${IMAGE_NAME} || true
+			'''
 		}
 	}
 }
