@@ -56,9 +56,11 @@ pipeline {
 		}
 
 		stage('Docker Push') {
-			sh '''
-				echo "Docker push"
-			'''
+			steps {
+				sh '''
+					echo "Docker push"
+				'''
+			}
 		}
 	}
 }
