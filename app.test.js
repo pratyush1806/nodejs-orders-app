@@ -24,7 +24,7 @@ describe('Order API Endpoints', () => {
     const res = await request(app).get('/api/orders/ord-1002');
 
     assert.equal(res.status, 200);
-    assert.equal(res.body.data.customerName, "Liam O'Connor");
+    assert.equal(res.body.data.customerName, 'Liam O\'Connor');
   });
 
   it('GET /api/orders/:id - should return 404 for a non-existent order', async () => {

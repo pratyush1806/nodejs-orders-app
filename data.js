@@ -12,7 +12,7 @@ export const orders = [
   },
   {
     id: 'ORD-1002',
-    customerName: "Liam O'Connor",
+    customerName: 'Liam O\'Connor',
     status: 'processing',
     currency: 'AUD',
     totalAmount: 65.00,
