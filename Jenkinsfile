@@ -20,6 +20,7 @@ pipeline {
 					node --version
 					npm --version
 					git --version
+					docker --version
 
 					npm install
 				'''
