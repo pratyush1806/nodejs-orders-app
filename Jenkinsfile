@@ -56,17 +56,19 @@ pipeline {
 			}
 		}
 
-		stage('Unit Tests') {
-			steps {
-				sh 'npm test'
-			}
-		}
+		stage('Tests and Audit') {
+			parallel {
+				stage('Unit Tests') {
+					steps {
+						sh 'npm test'
+					}
+				}
 
-		stage('NPM Security Audit') {
-			steps {
-				sh '''
-					npm audit --audit-level=high
-				'''
+				stage('Security Audit') {
+					steps {
+						sh 'npm audit --audit-level=high'
+					}
+				}
 			}
 		}
 
