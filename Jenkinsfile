@@ -12,7 +12,8 @@ pipeline {
 		DOCKER_REGISTRY = "docker.io"
 		DOCKER_REPO = "prat1980/nodejs-orders-app"
 
-		IMAGE_TAG = sh(script: "node -p \"require('./package.json').version\"", returnStdout: true).trim()
+		//IMAGE_TAG = sh(script: "node -p \"require('./package.json').version\"", returnStdout: true).trim()
+		IMAGE_TAG = "1.0.0"
 		IMAGE_NAME = "${DOCKER_REPO}/${APP_NAME}:${IMAGE_TAG}"
 	}
 
