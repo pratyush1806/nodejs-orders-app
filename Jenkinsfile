@@ -14,7 +14,7 @@ pipeline {
 	}
 
 	stages {
-		stage('Install') {
+		stage('NPM Install') {
 			steps {
 				script {
 					env.IMAGE_TAG = sh(
@@ -46,7 +46,7 @@ pipeline {
 			}
 		}
 
-		stage('Test') {
+		stage('Unit Tests') {
 			steps {
 				sh 'npm test'
 			}
