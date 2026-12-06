@@ -96,7 +96,16 @@ pipeline {
                     )
                 ]) {
 					sh '''
-						echo "Docker push ${IMAGE_NAME}"
+						set +x
+
+						echo "$DOCKER_PASSWORD" | docker login \
+						${DOCKER_REGISTRY} \
+						-u "$DOCKER_USER" \
+						--password-stdin
+
+						docker push ${IMAGE_NAME}
+
+						docker logout ${DOCKER_REGISTRY}
 					'''
 				}
 			}
