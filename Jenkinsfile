@@ -11,36 +11,22 @@ pipeline {
 		// Docker registry
 		DOCKER_REGISTRY = "docker.io"
 		DOCKER_REPO = "prat1980/nodejs-orders-app"
-		//IMAGE_TAG = "${BUILD_NUMBER}"
-		//IMAGE_NAME = "${DOCKER_REGISTRY}/${DOCKER_REPO}:${IMAGE_TAG}"
-
-		//IMAGE_TAG = sh(script: "node -p \"require('./package.json').version\"", returnStdout: true).trim()
 	}
 
 	stages {
-		stage('Checkout') {
+		stage('Install') {
 			steps {
-				checkout scm
-
 				script {
-					env.GIT_COMMIT_SHORT = sh(
-						script: 'git rev-parse --short HEAD',
+					env.IMAGE_TAG = sh(
+						script: "node -p \"require('./package.json').version\"",
 						returnStdout: true
 					).trim()
-
-					echo "Commit Hash: ${env.GIT_COMMIT_SHORT}"
-
-					env.IMAGE_TAG = "${BUILD_NUMBER}-${env.GIT_COMMIT_SHORT}"
 
 					env.IMAGE_NAME = "${DOCKER_REGISTRY}/${DOCKER_REPO}:${IMAGE_TAG}"
 
 					echo "Image Name: ${env.IMAGE_NAME}"
 				}
-			}
-		}
 
-		stage('Install') {
-			steps {
 				sh '''
 					node --version
 					npm --version
