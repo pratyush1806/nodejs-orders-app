@@ -32,7 +32,7 @@ pipeline {
 
 					env.IMAGE_TAG = "${BUILD_NUMBER}-${env.GIT_COMMIT_SHORT}"
 
-					env.IMAGE_NAME = "${DOCKER_REGISTRY}/${IMAGE_REPO}:${IMAGE_TAG}"
+					env.IMAGE_NAME = "${DOCKER_REGISTRY}/${DOCKER_REPO}:${IMAGE_TAG}"
 
 					echo "Image Name: ${env.IMAGE_NAME}"
 				}
