@@ -101,11 +101,12 @@ pipeline {
 						echo "$DOCKER_PASSWORD" | docker login \
 						${DOCKER_REGISTRY} \
 						-u "$DOCKER_USER" \
+						--annotation "org.opencontainers.image.description=NodeJS orders API for GitOps" \
 						--password-stdin
 
 						docker push ${IMAGE_NAME}
 
-						docker logout ${DOCKER_REGISTRY}
+						docker logout ${DOCKER_REGISTRY} || true
 					'''
 				}
 			}
