@@ -11,6 +11,10 @@ pipeline {
 		// Docker registry
 		DOCKER_REGISTRY = "docker.io"
 		DOCKER_REPO = "prat1980/nodejs-orders-app"
+
+		// GitOps repository
+		GITOPS_REPO_URL = "https://github.com/pratyush1806/nodejs-orders-gitops.git"
+		GITOPS_BRANCH = "main"
 	}
 
 	stages {
@@ -19,6 +23,11 @@ pipeline {
 				script {
 					env.IMAGE_TAG = sh(
 						script: "node -p \"require('./package.json').version\"",
+						returnStdout: true
+					).trim()
+
+					env.GIT_COMMIT_SHORT = sh(
+						script: 'git rev-parse --short HEAD',
 						returnStdout: true
 					).trim()
 
@@ -65,6 +74,8 @@ pipeline {
 				sh '''
 					docker build \
 					--label app=${APP_NAME} \
+					--label "commit=${GIT_COMMIT_SHORT}" \
+					--label "build=${BUILD_NUMBER}" \
 					-t ${IMAGE_NAME} .
 				'''
 			}
@@ -83,6 +94,10 @@ pipeline {
 		}
 
 		stage('Trigger ArgoCD GitOps') {
+			when {
+				branch 'main'
+			}
+
 			steps {
 				sh '''
 					echo "Trigger ArgoCD GitOps"
@@ -94,7 +109,9 @@ pipeline {
 	post {
 		cleanup {
 			sh '''
-				echo "docker image rm ${IMAGE_NAME} || true"
+				docker image rm ${IMAGE_NAME} || true
+
+				#docker logout ${DOCKER_REGISTRY} || true
 			'''
 		}
 	}
