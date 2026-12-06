@@ -63,14 +63,18 @@ pipeline {
 		stage('Containerize') {
 			steps {
 				sh '''
-					echo "docker build \
+					docker build \
 					--label app=${APP_NAME} \
-					-t ${IMAGE_NAME} ."
+					-t ${IMAGE_NAME} .
 				'''
 			}
 		}
 
 		stage('Docker Push') {
+			when {
+				branch 'main'
+			}
+
 			steps {
 				sh '''
 					echo "Docker push ${IMAGE_NAME}"
