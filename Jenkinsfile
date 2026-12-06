@@ -6,11 +6,14 @@ pipeline {
 	}
 
 	environment {
-		APP_NAME = 'nodejs-orders-app'
+		APP_NAME = "nodejs-orders-app"
+
+		// Docker registry
 		DOCKER_REGISTRY = "docker.io"
 		DOCKER_REPO = "prat1980/nodejs-orders-app"
-		IMAGE_TAG = "${BUILD_NUMBER}"
-		IMAGE_NAME = "${DOCKER_REGISTRY}/${DOCKER_REPO}:${IMAGE_TAG}"
+
+		IMAGE_TAG = sh(script: "node -p \"require('./package.json').version\"", returnStdout: true).trim()
+		IMAGE_NAME = "${DOCKER_REPO}/${APP_NAME}:${IMAGE_TAG}"
 	}
 
 	stages {
@@ -52,10 +55,9 @@ pipeline {
 		stage('Containerize') {
 			steps {
 				sh '''
-					docker build \
-					--label "app=${APP_NAME}" \
-					-t ${IMAGE_NAME} \
-					-t ${DOCKER_REGISTRY}/${DOCKER_REPO}:latest .
+					echo "docker build \
+					--label app=${APP_NAME} \
+					-t ${IMAGE_NAME} ."
 				'''
 			}
 		}
@@ -63,7 +65,15 @@ pipeline {
 		stage('Docker Push') {
 			steps {
 				sh '''
-					echo "Docker push"
+					echo "Docker push ${IMAGE_NAME}"
+				'''
+			}
+		}
+
+		stage('Trigger ArgoCD GitOps') {
+			steps {
+				sh '''
+					echo "Trigger ArgoCD GitOps"
 				'''
 			}
 		}
@@ -72,7 +82,7 @@ pipeline {
 	post {
 		cleanup {
 			sh '''
-				docker image rm ${IMAGE_NAME} || true
+				echo "docker image rm ${IMAGE_NAME} || true"
 			'''
 		}
 	}
