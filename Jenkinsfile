@@ -22,7 +22,7 @@ pipeline {
 						returnStdout: true
 					).trim()
 
-					env.IMAGE_NAME = "${DOCKER_REGISTRY}/${DOCKER_REPO}:${IMAGE_TAG}"
+					env.IMAGE_NAME = "${DOCKER_REPO}:${IMAGE_TAG}"
 
 					echo "Image Name: ${env.IMAGE_NAME}"
 				}
