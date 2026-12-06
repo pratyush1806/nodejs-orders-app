@@ -11,6 +11,7 @@ pipeline {
 		// Docker registry
 		DOCKER_REGISTRY = "docker.io"
 		DOCKER_REPO = "prat1980/nodejs-orders-app"
+		DOCKER_CREDENTIALS = "dockerhub-login"
 
 		// GitOps repository
 		GITOPS_REPO_URL = "https://github.com/pratyush1806/nodejs-orders-gitops.git"
@@ -87,9 +88,17 @@ pipeline {
 			}
 
 			steps {
-				sh '''
-					echo "Docker push ${IMAGE_NAME}"
-				'''
+				withCredentials([
+					usernamePassword(
+						credentialsId: "${DOCKER_CREDENTIALS}",
+						usernameVariable: 'DOCKER_USER',
+						passwordVariable: 'DOCKER_PASSWORD'
+                    )
+                ]) {
+					sh '''
+						echo "Docker push ${IMAGE_NAME}"
+					'''
+				}
 			}
 		}
 
@@ -109,9 +118,7 @@ pipeline {
 	post {
 		cleanup {
 			sh '''
-				docker image rm ${IMAGE_NAME} || true
-
-				#docker logout ${DOCKER_REGISTRY} || true
+				docker image rm ${IMAGE_NAME} || true				
 			'''
 		}
 	}
