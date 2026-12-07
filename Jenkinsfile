@@ -72,7 +72,7 @@ pipeline {
 			}
 		}
 
-		stage('Containerize') {
+		stage('Docker Build') {
 			steps {
 				sh '''
 					docker build \
@@ -80,6 +80,17 @@ pipeline {
 					--label "commit=${GIT_COMMIT_SHORT}" \
 					--label "build=${BUILD_NUMBER}" \
 					-t ${IMAGE_NAME} .
+				'''
+			}
+		}
+
+		stage('Docker Image Scan') {
+			steps {
+				sh '''
+					trivy image \
+					--exit-code 1 \
+					--severity HIGH,CRITICAL \
+					${IMAGE_NAME}
 				'''
 			}
 		}
@@ -127,6 +138,18 @@ pipeline {
 	}
 
 	post {
+		success {
+			echo "SUCCESS: ${APP_NAME} pipeline completed."
+
+			echo "Docker image: ${IMAGE_NAME}"
+		}
+
+		failure {
+			echo "FAILURE: ${APP_NAME} pipeline failed."
+
+			echo "Build number: ${BUILD_NUMBER}"
+		}
+
 		cleanup {
 			sh '''
 				docker image rm ${IMAGE_NAME} || true				
