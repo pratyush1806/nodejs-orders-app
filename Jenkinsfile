@@ -90,7 +90,7 @@ pipeline {
 				sh '''
 					trivy image \
 					--exit-code 0 \
-					--format json -o trivy-report.json \
+					--format template --template "@.trivy/contrib/html.tpl" -o trivy-report.html \
 					--severity HIGH,CRITICAL \
 					${IMAGE_NAME}
 				'''
@@ -98,7 +98,7 @@ pipeline {
 			
 			post {
 				always {
-					archiveArtifacts artifacts: 'trivy-report.json', allowEmptyArchive: true
+					archiveArtifacts artifacts: 'trivy-report.html', allowEmptyArchive: true
 				}
 			}
 		}
