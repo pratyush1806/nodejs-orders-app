@@ -88,6 +88,12 @@ pipeline {
 			// prevent the scan from failing
 			steps {
 				sh '''
+					mkdir -p .trivy/contrib
+
+					curl -sSL \
+						https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/html.tpl \
+						-o .trivy/contrib/html.tpl
+
 					trivy image \
 					--exit-code 0 \
 					--format template --template "@.trivy/contrib/html.tpl" -o trivy-report.html \
