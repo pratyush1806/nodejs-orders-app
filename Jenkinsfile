@@ -90,9 +90,16 @@ pipeline {
 				sh '''
 					trivy image \
 					--exit-code 0 \
+					--format json -o trivy-report.json \
 					--severity HIGH,CRITICAL \
 					${IMAGE_NAME}
 				'''
+			}
+			
+			post {
+				always {
+					archiveArtifacts artifacts: 'trivy-report.json', allowEmptyArchive: true
+				}
 			}
 		}
 
