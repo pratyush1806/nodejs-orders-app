@@ -3,9 +3,17 @@ import { swaggerUi, spec } from './swagger.js';
 import orderRoutes from './orders.routes.js';
 
 const app = express();
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(spec));
 
 app.use(express.json());
+
+// Swagger JSON
+app.get('/api-docs/swagger.json', (req, res) => {
+  res.setHeader('Content-Type', 'application/json');
+  res.status(200).json(spec);
+});
+
+// Swagger UI
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(spec));
 
 /**
  * @swagger
