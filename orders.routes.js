@@ -3,7 +3,22 @@ import { orders } from './data.js';
 
 const router = express.Router();
 
-// GET / - Return all orders (mounted at /api/orders)
+/**
+ * @swagger
+ * /api/orders:
+ *   get:
+ *     summary: Get all orders
+ *     tags: [Orders]
+ *     parameters:
+ *       - in: query
+ *         name: status
+ *         schema:
+ *           type: string
+ *         description: Filter by order status
+ *     responses:
+ *       200:
+ *         description: List of orders
+ */
 router.get('/', (req, res) => {
   const { status } = req.query;
 
@@ -17,7 +32,24 @@ router.get('/', (req, res) => {
   res.status(200).json({ count: orders.length, data: orders });
 });
 
-// GET /:id - Return a single order by ID (mounted at /api/orders/:id)
+/**
+ * @swagger
+ * /api/orders/{id}:
+ *   get:
+ *     summary: Get order by ID
+ *     tags: [Orders]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Order found
+ *       404:
+ *         description: Order not found
+ */
 router.get('/:id', (req, res) => {
   const order = orders.find(
     (o) => o.id.toLowerCase() === req.params.id.toLowerCase()
