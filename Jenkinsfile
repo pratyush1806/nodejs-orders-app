@@ -7,7 +7,7 @@ pipeline {
 
 	environment {
 		APP_NAME = "nodejs-orders-app"
-		APP_OPEN_API_SPECS = "http://localhost:3000/api-docs/swagger.json"
+		APP_OPEN_API_SPECS = "http://host.docker.internal:3000/api-docs/swagger.json"
 
 		// Docker registry
 		DOCKER_REGISTRY = "docker.io"
@@ -155,13 +155,11 @@ pipeline {
 			steps {
 				sh '''
 					docker run --rm \
-						-u \$(id -u):\$(id -g) \
-						-v "\${WORKSPACE}:/zap/wrk/:rw" \
+						-v "${WORKSPACE}:/zap/wrk/:rw" \
 						ghcr.io/zaproxy/zaproxy:stable zap-api-scan.py \
 						-t ${APP_OPEN_API_SPECS} \
 						-f openapi \
-						-r zap-report.html \
-						-I
+						-r zap-report.html
 				'''
 			}
 
