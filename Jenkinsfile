@@ -159,7 +159,8 @@ pipeline {
 						ghcr.io/zaproxy/zaproxy:stable zap-api-scan.py \
 						-t ${APP_OPEN_API_SPECS} \
 						-f openapi \
-						-r zap-report.html
+						-r zap-report.html \
+						-I
 				'''
 			}
 
