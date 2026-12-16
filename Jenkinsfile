@@ -11,7 +11,7 @@ pipeline {
 
 		// Docker registry
 		DOCKER_REGISTRY = "docker.io"
-		DOCKER_REPO = "prat1980/nodejs-orders-app"
+		DOCKER_REPO = env.DOCKER_REPO
 		DOCKER_CREDENTIALS = "dockerhub-login"
 
 		// GitOps repository
@@ -175,14 +175,26 @@ pipeline {
 	post {
 		success {
 			echo "SUCCESS: ${APP_NAME} pipeline completed."
-
 			echo "Docker image: ${IMAGE_NAME}"
 		}
 
 		failure {
-			echo "FAILURE: ${APP_NAME} pipeline failed."
+			emailext (
+				to: env.ADMIN_EMAIL,
+				subject: "FAILED: Job '${env.JOB_NAME} [${env.BUILD_NUMBER}]'",
+				body: """<p>Build failed. Check console output at <a href="${env.BUILD_URL}console">${env.BUILD_NAME} [${env.BUILD_NUMBER}]</a>.</p>""",
+				mimeType: 'text/html',
+				attachLog: true
+			)
+		}
 
-			echo "Build number: ${BUILD_NUMBER}"
+		fixed {
+			emailext (
+				to: env.ADMIN_EMAIL,
+				subject: "FIXED: Job '${env.JOB_NAME} [${env.BUILD_NUMBER}]'",
+				body: "<p>Build is back to normal: ${env.BUILD_URL}</p>",
+				mimeType: 'text/html'
+			)
 		}
 
 		cleanup {
