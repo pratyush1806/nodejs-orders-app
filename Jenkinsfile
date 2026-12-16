@@ -200,7 +200,7 @@ pipeline {
 
 		failure {
 			emailext (
-				to: env.ADMIN_EMAIL,
+				to: "${env.ADMIN_EMAIL}",
 				subject: "FAILED: Job '${env.JOB_NAME} [${env.BUILD_NUMBER}]'",
 				body: """<p>Build failed. Check console output at <a href="${env.BUILD_URL}console">${env.BUILD_NAME} [${env.BUILD_NUMBER}]</a>.</p>""",
 				mimeType: 'text/html',
@@ -210,7 +210,7 @@ pipeline {
 
 		fixed {
 			emailext (
-				to: env.ADMIN_EMAIL,
+				to: "${env.ADMIN_EMAIL}",
 				subject: "FIXED: Job '${env.JOB_NAME} [${env.BUILD_NUMBER}]'",
 				body: "<p>Build is back to normal: ${env.BUILD_URL}</p>",
 				mimeType: 'text/html'
