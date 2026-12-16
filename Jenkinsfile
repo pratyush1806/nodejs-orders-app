@@ -11,7 +11,7 @@ pipeline {
 
 		// Docker registry
 		DOCKER_REGISTRY = "docker.io"
-		DOCKER_REPO_NAME = env.DOCKER_REPO
+		DOCKER_REPO_NAME = "${env.DOCKER_REPO}"
 		DOCKER_CREDENTIALS = "dockerhub-login"
 
 		// GitOps repository
