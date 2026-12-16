@@ -11,7 +11,7 @@ pipeline {
 
 		// Docker registry
 		DOCKER_REGISTRY = "docker.io"
-		DOCKER_REPO = env.DOCKER_REPO
+		DOCKER_REPO_NAME = env.DOCKER_REPO
 		DOCKER_CREDENTIALS = "dockerhub-login"
 
 		// GitOps repository
@@ -33,7 +33,7 @@ pipeline {
 						returnStdout: true
 					).trim()
 
-					env.IMAGE_NAME = "${DOCKER_REPO}:${IMAGE_TAG}"
+					env.IMAGE_NAME = "${DOCKER_REPO_NAME}:${IMAGE_TAG}"
 
 					echo "Image Name: ${env.IMAGE_NAME}"
 				}
