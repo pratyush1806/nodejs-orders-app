@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
-import app from './app.js';
+import app from '../src/app.js';
 
 describe('Order API Endpoints', () => {
   it('GET /api/orders - should return all orders', async () => {

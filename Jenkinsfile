@@ -197,6 +197,8 @@ pipeline {
 		}
 
 		failure {
+			echo "PIPELINE FAILED: Sending failure notification."
+
 			emailext (
 				to: "${env.ADMIN_EMAIL}",
 				subject: "FAILED: Job '${env.JOB_NAME} [${env.BUILD_NUMBER}]'",
@@ -207,6 +209,8 @@ pipeline {
 		}
 
 		fixed {
+			echo "PIPELINE FIXED: Sending fixed notification."
+
 			emailext (
 				to: "${env.ADMIN_EMAIL}",
 				subject: "FIXED: Job '${env.JOB_NAME} [${env.BUILD_NUMBER}]'",

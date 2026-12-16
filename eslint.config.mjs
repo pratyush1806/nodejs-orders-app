@@ -6,7 +6,7 @@ export default [
   js.configs.recommended,
   pluginSecurity.configs.recommended,
   {
-    files: ["**/*.js"],
+    files: ["server.js", "./src/**/*.js"],
     rules: {
       "no-unused-vars": "warn",
       "no-undef": "warn",      

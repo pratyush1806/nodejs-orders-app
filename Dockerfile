@@ -11,13 +11,13 @@ WORKDIR /usr/src/app
 ENV NODE_ENV=production
 
 # Copy dependency manifests first for better Docker layer caching
-COPY package*.json ./
+COPY package*.json server.js ./
 
 # Install only production dependencies (skips supertest)
 RUN npm ci --omit=dev
 
 # Copy the rest of the application source code
-COPY . .
+COPY src/ ./src/
 
 # Run as non-root user for security
 USER node
