@@ -197,26 +197,44 @@ pipeline {
 		}
 
 		failure {
-			echo "PIPELINE FAILED: Sending failure notification."
+			script {
+				def emailBody = readFile(file: "${env.JENKINS_HOME}/email-templates/failure.html")
 
-			emailext (
-				to: "${env.ADMIN_EMAIL}",
-				subject: "FAILED: Job '${env.JOB_NAME} [${env.BUILD_NUMBER}]'",
-				body: """<p>Build failed. Check console output at <a href="${env.BUILD_URL}console">${env.BUILD_NAME} [${env.BUILD_NUMBER}]</a>.</p>""",
-				mimeType: 'text/html',
-				attachLog: true
-			)
+				emailBody = emailBody
+					.replace('{{APP_NAME}}', "${APP_NAME}")
+					.replace('{{JOB_NAME}}', "${env.JOB_NAME}")
+					.replace('{{BUILD_NUMBER}}', "${env.BUILD_NUMBER}")
+					.replace('{{BRANCH_NAME}}', "${env.BRANCH_NAME}")
+					.replace('{{BUILD_URL}}', "${env.BUILD_URL}")
+
+				emailext (
+					to: "${env.ADMIN_EMAIL}",
+					subject: "🔴 BUILD FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+					body: emailBody,
+					mimeType: 'text/html',
+					attachLog: true
+				)
+			}
 		}
 
 		fixed {
-			echo "PIPELINE FIXED: Sending fixed notification."
+			script {
+				def emailBody = readFile(file: "${env.JENKINS_HOME}/email-templates/fixed.html")
 
-			emailext (
-				to: "${env.ADMIN_EMAIL}",
-				subject: "FIXED: Job '${env.JOB_NAME} [${env.BUILD_NUMBER}]'",
-				body: "<p>Build is back to normal: ${env.BUILD_URL}</p>",
-				mimeType: 'text/html'
-			)
+				emailBody = emailBody
+					.replace('{{APP_NAME}}', "${APP_NAME}")
+					.replace('{{JOB_NAME}}', "${env.JOB_NAME}")
+					.replace('{{BUILD_NUMBER}}', "${env.BUILD_NUMBER}")
+					.replace('{{BRANCH_NAME}}', "${env.BRANCH_NAME}")
+					.replace('{{BUILD_URL}}', "${env.BUILD_URL}")
+
+				emailext (
+					to: "${env.ADMIN_EMAIL}",
+					subject: "🟢 BUILD FIXED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+					body: emailBody,
+					mimeType: 'text/html'
+				)
+			}
 		}
 
 		cleanup {
