@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "sonar": "sonar-scanner-npm -Dsonar.host.url=http://172.16.160.122 -Dsonar.login=97324833b4543393a85fa5d6d00a0aae6c4f2fd9"
   },
   "dependencies": {
     "express": "^5.0.0",
@@ -15,6 +16,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@sonar/scan": "^5.1.0",
     "eslint": "^10.16.0",
     "eslint-plugin-security": "^4.2.1",
     "globals": "^17.15.0",
