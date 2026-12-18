@@ -3,6 +3,7 @@ import { swaggerUi, spec } from './swagger.js';
 import orderRoutes from './orders.routes.js';
 
 const app = express();
+app.disable("x-powered-by");
 
 app.use(express.json());
 

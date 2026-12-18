@@ -59,7 +59,7 @@ pipeline {
 			parallel {
 				stage('Unit Tests') {
 					steps {
-						sh 'npm test'
+						sh 'npm run test:coverage'
 					}
 				}
 
