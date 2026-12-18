@@ -59,7 +59,7 @@ pipeline {
 			parallel {
 				stage("SAST Sonar Scan") {
 					steps {
-						sh 'npn run sonar'
+						sh 'npm run sonar'
 					}
 				}
 
