@@ -57,6 +57,12 @@ pipeline {
 
 		stage('Tests and Audit') {
 			parallel {
+				stage("SAST Sonar Scan") {
+					steps {
+						sh 'npn run sonar'
+					}
+				}
+
 				stage('Unit Tests') {
 					steps {
 						sh 'npm run test:coverage'
@@ -149,7 +155,7 @@ pipeline {
 			}
 		}
 
-		stage('DAST Security Scan') {
+		stage('DAST ZAP Scan') {
 			steps {
 				sh '''
 					CONTAINER_NAME="zap-dast-scanner"
