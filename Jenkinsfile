@@ -57,15 +57,15 @@ pipeline {
 
 		stage('Tests and Audit') {
 			parallel {
-				stage("SAST Sonar Scan") {
-					steps {
-						sh 'npm run sonar'
-					}
-				}
-
 				stage('Unit Tests') {
 					steps {
 						sh 'npm run test:coverage'
+					}
+				}
+
+				stage("SAST Sonar Scan") {
+					steps {
+						sh 'npm run sonar'
 					}
 				}
 
