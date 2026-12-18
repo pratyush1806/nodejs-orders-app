@@ -1,7 +1,7 @@
 import express from 'express';
 import { orders } from './data.js';
 
-const router = express.Router();
+const ordersRoutes = express.Router();
 
 /**
  * @swagger
@@ -19,7 +19,7 @@ const router = express.Router();
  *       200:
  *         description: List of orders
  */
-router.get('/', (req, res) => {
+ordersRoutes.get('/', (req, res) => {
   const { status } = req.query;
 
   if (status) {
@@ -50,7 +50,7 @@ router.get('/', (req, res) => {
  *       404:
  *         description: Order not found
  */
-router.get('/:id', (req, res) => {
+ordersRoutes.get('/:id', (req, res) => {
   const order = orders.find(
     (o) => o.id.toLowerCase() === req.params.id.toLowerCase()
   );
@@ -62,4 +62,4 @@ router.get('/:id', (req, res) => {
   res.status(200).json({ data: order });
 });
 
-export default router;
+export default ordersRoutes;
