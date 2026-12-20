@@ -1,6 +1,7 @@
 import express from 'express';
 import { swaggerUi, spec } from './swagger.js';
 import orderRoutes from './orders.routes.js';
+import pkg from '../package.json' with { type: 'json' };
 
 const app = express();
 app.disable('x-powered-by');
@@ -27,7 +28,7 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(spec));
  *         description: Application is healthy
  */
 app.get('/health', (req, res) => {
-  res.status(200).json({ status: 'ok', uptime: process.uptime() });
+  res.status(200).json({ status: 'ok', version: pkg.version, uptime: process.uptime() });
 });
 
 // Mount order routes

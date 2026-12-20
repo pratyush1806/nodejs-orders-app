@@ -15,8 +15,9 @@ pipeline {
 		DOCKER_CREDENTIALS = "dockerhub-login"
 
 		// GitOps repository
-		GITOPS_REPO_URL = "https://github.com/pratyush1806/nodejs-orders-gitops.git"
-		GITOPS_BRANCH = "main"
+		GITOPS_REPO_URL = "github.com/pratyush1806/nodejs-orders-gitops.git"
+		GITOPS_REPO_NAME = "nodejs-orders-gitops"
+		GITOPS_CREDENTIALS = "github-pat-login"
 	}
 
 	stages {
@@ -34,6 +35,9 @@ pipeline {
 					).trim()
 
 					env.IMAGE_NAME = "${DOCKER_REPO_NAME}:${IMAGE_TAG}"
+
+					// Optional to push tag latest on every docker push
+					env.IMAGE_NAME_LATEST = "${DOCKER_REPO_NAME}:latest"
 
 					echo "Image Name: ${env.IMAGE_NAME}"
 				}
@@ -149,9 +153,33 @@ pipeline {
 			}
 
 			steps {
-				sh '''
-					echo "Trigger ArgoCD GitOps"
-				'''
+				withCredentials([usernamePassword(
+					credentialsId: "${GITOPS_CREDENTIALS}",
+					usernameVariable: 'GIT_USER',
+					passwordVariable: 'GIT_TOKEN'
+				)]) {
+					sh '''
+						# Clone the GitOps manifest repository
+						git clone https://${GIT_USER}:${GIT_TOKEN}@${GITOPS_REPO_URL}
+						cd ${GITOPS_REPO_NAME}
+
+						# Configure Git commit identity
+						git config user.name "Pratyush Majumdar"
+						git config user.email ${ADMIN_EMAIL}
+
+						yq e '.spec.template.spec.containers[0].image = strenv(IMAGE_NAME)' -i k8s/deployment.yaml
+
+						# Commit and push only if changes were actually made
+						git add .
+
+						if ! git diff --cached --quiet; then
+							git commit -m "GitOps: updated image tag to ${IMAGE_TAG}"
+							git push origin main
+						else
+							echo "No changes to commit."
+						fi
+					'''
+				}
 			}
 		}
 
@@ -245,6 +273,10 @@ pipeline {
 
 		cleanup {
 			sh '''
+				# Clean up any gitops directory for next runs
+				rm -rf ${GITOPS_REPO_NAME}
+
+				# Clean up image to save space locally
 				docker image rm ${IMAGE_NAME} || true				
 			'''
 		}
