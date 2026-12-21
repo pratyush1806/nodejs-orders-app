@@ -89,7 +89,7 @@ pipeline {
 								--scanners vuln,secret,misconfig \
 								--exit-code 0 \
 								--format template --template "@.trivy/contrib/html.tpl" -o trivy-fs-report.html \
-								--severity HIGH,CRITICAL \
+								--severity MEDIUM,HIGH,CRITICAL \
 								.
 						'''
 					}
