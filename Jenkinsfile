@@ -102,6 +102,26 @@ pipeline {
 					}
 				}
 
+				stage('Gitleaks Secrets Scan') {
+					steps {
+						sh '''
+							gitleaks git . \
+ 								--verbose \
+								--redact \
+								--exit-code 0 \
+								--report-format template \
+								--report-template ${WORKSPACE}/gitleaks-report.tmpl \
+								--report-path gitleaks-report.html
+						'''
+					}
+
+					post {
+						always {
+							archiveArtifacts artifacts: 'gitleaks-report.html', allowEmptyArchive: true
+						}
+					}
+				}
+
 				stage('Security Audit') {
 					steps {
 						sh 'npm audit --audit-level=high'
