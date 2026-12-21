@@ -69,7 +69,7 @@ pipeline {
 
 				stage("SAST Sonar Scan") {
 					steps {
-						withSonarQubeEnv('sonar-server', envOnly: true) {
+						withSonarQubeEnv(installationName: 'sonar-server', envOnly: true) {
 							sh 'npm run sonar'
 						}
 					}
