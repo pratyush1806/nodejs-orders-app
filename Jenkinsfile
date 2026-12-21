@@ -110,7 +110,7 @@ pipeline {
 								--redact \
 								--exit-code 0 \
 								--report-format template \
-								--report-template "${env.JENKINS_HOME}/gitleaks-report.tmpl" \
+								--report-template "${JENKINS_HOME}/gitleaks-report.tmpl" \
 								--report-path gitleaks-report.html
 						'''
 					}
