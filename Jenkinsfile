@@ -69,8 +69,9 @@ pipeline {
 
 				stage("SAST Sonar Scan") {
 					steps {
-						// sh 'npm run sonar'
-						echo "Stage Skipped"
+						withSonarQubeEnv('sonar-server', envOnly: true) {
+							sh 'npm run sonar'
+						}
 					}
 				}
 
@@ -111,10 +112,9 @@ pipeline {
 
 		stage('Quality Gate') {
 			steps {
-				// timeout(time: 5, unit: 'MINUTES') {
-				// 	 waitForQualityGate abortPipeline: true
-					 echo "Quality Gates"
-				// }
+				timeout(time: 5, unit: 'MINUTES') {
+					 waitForQualityGate abortPipeline: true
+				}
 			}
 		}
 

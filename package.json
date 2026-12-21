@@ -7,7 +7,7 @@
     "start": "node server.js",
     "test": "node --test",
     "lint": "eslint .",
-    "sonar": "sonar-scanner-npm -Dsonar.host.url=http://172.16.160.122 -Dsonar.projectVersion=$npm_package_version -Dsonar.login=97324833b4543393a85fa5d6d00a0aae6c4f2fd9",
+    "sonar": "sonar-scanner-npm -Dsonar.projectVersion=$npm_package_version",
     "test:coverage": "c8 --reporter=lcov --reporter=text node --test"
   },
   "dependencies": {
