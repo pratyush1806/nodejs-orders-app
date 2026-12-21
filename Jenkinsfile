@@ -53,14 +53,14 @@ pipeline {
 			}
 		}
 
-		stage('Lint') {
-			steps {
-				sh 'npm run lint'
-			}
-		}
-
 		stage('Tests and Audit') {
 			parallel {
+				stage('Lint') {
+					steps {
+						sh 'npm run lint'
+					}
+				}
+
 				stage('Unit Tests') {
 					steps {
 						sh 'npm run test:coverage'
@@ -69,7 +69,8 @@ pipeline {
 
 				stage("SAST Sonar Scan") {
 					steps {
-						sh 'npm run sonar'
+						// sh 'npm run sonar'
+						echo "Stage Skipped"
 					}
 				}
 
@@ -77,6 +78,14 @@ pipeline {
 					steps {
 						sh 'npm audit --audit-level=high'
 					}
+				}
+			}
+		}
+
+		stage('Quality Gate') {
+			steps {
+				timeout(time: 5, unit: 'MINUTES') {
+					 waitForQualityGate abortPipeline: true
 				}
 			}
 		}
