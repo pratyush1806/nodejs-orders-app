@@ -93,6 +93,12 @@ pipeline {
 								.
 						'''
 					}
+
+					post {
+						always {
+							archiveArtifacts artifacts: 'trivy-fs-report.html', allowEmptyArchive: true
+						}
+					}
 				}
 
 				stage('Security Audit') {
@@ -146,7 +152,7 @@ pipeline {
 			
 			post {
 				always {
-					archiveArtifacts artifacts: 'trivy-report.html', allowEmptyArchive: true
+					archiveArtifacts artifacts: 'trivy-image-report.html', allowEmptyArchive: true
 				}
 			}
 		}
