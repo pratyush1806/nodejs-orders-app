@@ -142,7 +142,7 @@ pipeline {
 			steps {
 				sh '''
 					docker build \
-					--label app=${APP_NAME} \
+					--label "app=${APP_NAME}" \
 					--label "commit=${GIT_COMMIT_SHORT}" \
 					--label "build=${BUILD_NUMBER}" \
 					-t ${IMAGE_NAME} .
